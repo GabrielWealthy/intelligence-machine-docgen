@@ -14,7 +14,7 @@ const convertAsync = promisify(libre.convert);
 const { supabase, getJob, getBrandKit, updateJob, uploadFile, downloadLogo } = require('./lib/store');
 const { renderDocx, docxBuffer } = require('./lib/render');
 const { verify } = require('./lib/verify');
-const { stripeCheckout, stripeSubscribe, stripeOverageCheckout, stripeOverageInvoice, stripeWebhook } = require('./lib/billing');
+const { stripeCheckout, stripeSubscribe, stripeOverageCheckout, stripeOverageInvoice, stripeWebhook, stripeCancelTier } = require('./lib/billing');
 const { xlsxBuffer } = require('./lib/xlsx');
 const { pptxBuffer } = require('./lib/pptx');
 
@@ -117,6 +117,9 @@ app.get('/health', (_req, res) => res.json({ ok: true, service: 'im-docgen' }));
 app.post('/billing/checkout', stripeCheckout);
 app.post('/billing/subscribe', stripeSubscribe);
 app.post('/billing/overage-checkout', stripeOverageCheckout);
+// R-81a: mid-term cancellation of the 12-month tier commitment — schedules the drop to
+// Foundation at term end rather than cancelling on the spot.
+app.post('/billing/cancel-tier', stripeCancelTier);
 // R-68: server-to-server only (called by Postgres via pg_net, never the browser) — the
 // unguessable run_id plus the pending-status idempotency check in the handler is the gate.
 app.post('/billing/overage-invoice', stripeOverageInvoice);
