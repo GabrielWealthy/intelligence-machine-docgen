@@ -120,8 +120,8 @@ app.post('/billing/overage-checkout', stripeOverageCheckout);
 // R-81a: mid-term cancellation of the 12-month tier commitment — schedules the drop to
 // Foundation at term end rather than cancelling on the spot.
 app.post('/billing/cancel-tier', stripeCancelTier);
-// R-68: server-to-server only (called by Postgres via pg_net, never the browser) — the
-// unguessable run_id plus the pending-status idempotency check in the handler is the gate.
+// R-68: server-to-server only (called by Postgres via pg_net, never the browser). The handler
+// requires OVERAGE_BILLING_SECRET in X-Billing-Secret and acts only on a pending run.
 app.post('/billing/overage-invoice', stripeOverageInvoice);
 
 app.post('/generate', async (req, res) => {
